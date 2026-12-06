@@ -1,0 +1,472 @@
+{
+  "$schema": "./schema/services.schema.json",
+  "v": "0.1",
+  "updated": "2026-12-06",
+  "services": [
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics 4",
+      "category": "analytics",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Statistiche di visita.",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "_ga",
+          "days": 730
+        },
+        {
+          "name": "_ga_*",
+          "days": 730
+        }
+      ],
+      "hosts": [
+        "googletagmanager.com",
+        "google-analytics.com",
+        "analytics.google.com"
+      ]
+    },
+    {
+      "id": "google-analytics-ua",
+      "name": "Google Universal Analytics",
+      "category": "analytics",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Statistiche di visita (versione precedente, dismessa da Google nel 2023).",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "_ga",
+          "days": 730
+        },
+        {
+          "name": "_gid",
+          "days": 1
+        },
+        {
+          "name": "_gat",
+          "days": 1
+        }
+      ],
+      "hosts": [
+        "google-analytics.com"
+      ]
+    },
+    {
+      "id": "google-ads",
+      "name": "Google Ads",
+      "category": "marketing",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Misura delle conversioni e pubblicità.",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "_gcl_au",
+          "days": 90
+        },
+        {
+          "name": "IDE",
+          "days": 390
+        }
+      ],
+      "hosts": [
+        "googleadservices.com",
+        "doubleclick.net",
+        "googleads.g.doubleclick.net"
+      ]
+    },
+    {
+      "id": "google-adsense",
+      "name": "Google AdSense",
+      "category": "marketing",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Annunci pubblicitari sul sito.",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "__gads",
+          "days": 390
+        },
+        {
+          "name": "__gpi",
+          "days": 390
+        }
+      ],
+      "hosts": [
+        "googlesyndication.com",
+        "adservice.google.com"
+      ]
+    },
+    {
+      "id": "google-tag-manager",
+      "name": "Google Tag Manager",
+      "category": "marketing",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Caricamento dei tag di terze parti configurati nel contenitore.",
+      "policy": "https://policies.google.com/privacy",
+      "hosts": [
+        "googletagmanager.com"
+      ]
+    },
+    {
+      "id": "meta-pixel",
+      "name": "Meta Pixel",
+      "category": "marketing",
+      "provider": "Meta Platforms Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Misura delle conversioni e pubblicità su Facebook e Instagram.",
+      "policy": "https://www.facebook.com/privacy/policy/",
+      "cookies": [
+        {
+          "name": "_fbp",
+          "days": 90
+        },
+        {
+          "name": "_fbc",
+          "days": 90
+        }
+      ],
+      "hosts": [
+        "connect.facebook.net",
+        "facebook.com"
+      ]
+    },
+    {
+      "id": "facebook-social",
+      "name": "Facebook (pulsanti e contenuti incorporati)",
+      "category": "marketing",
+      "provider": "Meta Platforms Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Pulsanti e contenuti incorporati di Facebook.",
+      "policy": "https://www.facebook.com/privacy/policy/",
+      "cookies": [
+        {
+          "name": "fr",
+          "days": 90
+        }
+      ],
+      "hosts": [
+        "connect.facebook.net",
+        "facebook.com"
+      ]
+    },
+    {
+      "id": "hotjar",
+      "name": "Hotjar",
+      "category": "analytics",
+      "provider": "Hotjar Ltd",
+      "country": "MT",
+      "purpose": "Mappe di calore e registrazione delle sessioni.",
+      "policy": "https://www.hotjar.com/legal/policies/privacy/",
+      "cookies": [
+        {
+          "name": "_hjSessionUser_*",
+          "days": 365
+        },
+        {
+          "name": "_hjSession_*",
+          "days": 1
+        }
+      ],
+      "hosts": [
+        "hotjar.com",
+        "hotjar.io"
+      ]
+    },
+    {
+      "id": "microsoft-clarity",
+      "name": "Microsoft Clarity",
+      "category": "analytics",
+      "provider": "Microsoft Ireland Operations Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Mappe di calore e registrazione delle sessioni.",
+      "policy": "https://privacy.microsoft.com/privacystatement",
+      "cookies": [
+        {
+          "name": "_clck",
+          "days": 365
+        },
+        {
+          "name": "_clsk",
+          "days": 1
+        }
+      ],
+      "hosts": [
+        "clarity.ms"
+      ]
+    },
+    {
+      "id": "microsoft-ads",
+      "name": "Microsoft Advertising (UET)",
+      "category": "marketing",
+      "provider": "Microsoft Ireland Operations Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Misura delle conversioni e pubblicità su Bing.",
+      "policy": "https://privacy.microsoft.com/privacystatement",
+      "cookies": [
+        {
+          "name": "_uetsid",
+          "days": 1
+        },
+        {
+          "name": "_uetvid",
+          "days": 390
+        }
+      ],
+      "hosts": [
+        "bat.bing.com"
+      ]
+    },
+    {
+      "id": "linkedin-insight",
+      "name": "LinkedIn Insight Tag",
+      "category": "marketing",
+      "provider": "LinkedIn Ireland Unlimited Company",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Misura delle conversioni e pubblicità su LinkedIn.",
+      "policy": "https://www.linkedin.com/legal/privacy-policy",
+      "cookies": [
+        {
+          "name": "li_fat_id",
+          "days": 30
+        },
+        {
+          "name": "bcookie",
+          "days": 365
+        }
+      ],
+      "hosts": [
+        "snap.licdn.com",
+        "px.ads.linkedin.com"
+      ]
+    },
+    {
+      "id": "tiktok-pixel",
+      "name": "TikTok Pixel",
+      "category": "marketing",
+      "provider": "TikTok Technology Ltd",
+      "country": "IE",
+      "purpose": "Misura delle conversioni e pubblicità su TikTok.",
+      "policy": "https://www.tiktok.com/legal/privacy-policy-eea",
+      "cookies": [
+        {
+          "name": "_ttp",
+          "days": 390
+        }
+      ],
+      "hosts": [
+        "analytics.tiktok.com"
+      ]
+    },
+    {
+      "id": "pinterest-tag",
+      "name": "Pinterest Tag",
+      "category": "marketing",
+      "provider": "Pinterest Europe Ltd",
+      "country": "IE",
+      "transfer": "US",
+      "purpose": "Misura delle conversioni e pubblicità su Pinterest.",
+      "policy": "https://policy.pinterest.com/privacy-policy",
+      "cookies": [
+        {
+          "name": "_pin_unauth",
+          "days": 365
+        },
+        {
+          "name": "_pinterest_ct_ua",
+          "days": 365
+        }
+      ],
+      "hosts": [
+        "s.pinimg.com",
+        "ct.pinterest.com"
+      ]
+    },
+    {
+      "id": "x-pixel",
+      "name": "X (Twitter) Pixel",
+      "category": "marketing",
+      "provider": "Twitter International Unlimited Company",
+      "country": "IE",
+      "transfer": "US",
+      "purpose": "Misura delle conversioni e pubblicità su X.",
+      "policy": "https://x.com/privacy",
+      "cookies": [
+        {
+          "name": "muc_ads",
+          "days": 390
+        }
+      ],
+      "hosts": [
+        "static.ads-twitter.com",
+        "analytics.twitter.com"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "category": "marketing",
+      "provider": "HubSpot Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Marketing automation, moduli e statistiche dei contatti.",
+      "policy": "https://legal.hubspot.com/privacy-policy",
+      "cookies": [
+        {
+          "name": "hubspotutk",
+          "days": 180
+        },
+        {
+          "name": "__hstc",
+          "days": 180
+        }
+      ],
+      "hosts": [
+        "js.hs-scripts.com",
+        "js.hs-analytics.net",
+        "js.hsforms.net"
+      ]
+    },
+    {
+      "id": "matomo-cloud",
+      "name": "Matomo Cloud",
+      "category": "analytics",
+      "provider": "InnoCraft Ltd",
+      "country": "NZ",
+      "transfer": "NZ (decisione di adeguatezza)",
+      "purpose": "Statistiche di visita (Matomo in cloud).",
+      "policy": "https://matomo.org/privacy-policy/",
+      "cookies": [
+        {
+          "name": "_pk_id.*",
+          "days": 393
+        },
+        {
+          "name": "_pk_ses.*",
+          "days": 1
+        }
+      ],
+      "hosts": [
+        "matomo.cloud"
+      ]
+    },
+    {
+      "id": "matomo",
+      "name": "Matomo (installato in proprio)",
+      "category": "analytics",
+      "purpose": "Statistiche di visita (Matomo installato dal sito).",
+      "cookies": [
+        {
+          "name": "_pk_id.*",
+          "days": 393
+        },
+        {
+          "name": "_pk_ses.*",
+          "days": 1
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "category": "marketing",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Video incorporati.",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "VISITOR_INFO1_LIVE",
+          "days": 180
+        },
+        {
+          "name": "YSC"
+        }
+      ],
+      "hosts": [
+        "youtube.com",
+        "youtube-nocookie.com",
+        "ytimg.com"
+      ]
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo",
+      "category": "marketing",
+      "provider": "Vimeo.com Inc.",
+      "country": "US",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Video incorporati.",
+      "policy": "https://vimeo.com/privacy",
+      "cookies": [
+        {
+          "name": "vuid",
+          "days": 730
+        }
+      ],
+      "hosts": [
+        "player.vimeo.com",
+        "vimeocdn.com"
+      ]
+    },
+    {
+      "id": "google-maps",
+      "name": "Google Maps",
+      "category": "marketing",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Mappe incorporate.",
+      "policy": "https://policies.google.com/privacy",
+      "cookies": [
+        {
+          "name": "NID",
+          "days": 180
+        }
+      ],
+      "hosts": [
+        "maps.googleapis.com",
+        "maps.google.com",
+        "maps.gstatic.com"
+      ]
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "category": "preferences",
+      "provider": "Google Ireland Ltd",
+      "country": "IE",
+      "transfer": "US (Data Privacy Framework)",
+      "purpose": "Caratteri tipografici scaricati dai server di Google.",
+      "policy": "https://policies.google.com/privacy",
+      "hosts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "id": "plausible",
+      "name": "Plausible Analytics",
+      "category": "analytics",
+      "provider": "Plausible Insights OÜ",
+      "country": "EE",
+      "purpose": "Statistiche di visita.",
+      "policy": "https://plausible.io/privacy"
+    }
+  ]
+}

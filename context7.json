@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "data-legal",
+  "description": "Open HTML attribute standard for cookie banners, consent blocking, company details and legal forms on websites (data-legal-*).",
+  "folders": ["."],
+  "excludeFolders": [".github", "node_modules"],
+  "excludeFiles": ["CHANGELOG.md", "CONTRIBUTING.md", "NOTE-DAL-BANNER.md"],
+  "rules": [
+    "Block third-party scripts with type=\"text/plain\", data-legal-category and data-legal-src; never rely on Google Consent Mode alone.",
+    "Iframes waiting for consent must not have src: use data-legal-src.",
+    "data-legal-action commands go on <button>; only reopen may be a link.",
+    "Consent checkboxes (data-legal-category, data-legal-consent) are never pre-checked, except necessary.",
+    "The standard declares, it does not certify: never tell users their site is compliant."
+  ]
+}

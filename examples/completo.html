@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esempio completo data-legal 0.1</title>
+  <!-- 1. Versione dello standard (sezione 2) -->
+  <meta name="legal-standard" content="0.1">
+
+  <!-- 2. Dichiarazione dei servizi (sezione 12): la stessa tabella della cookie policy, leggibile dai programmi -->
+  <script type="application/json" data-legal="cookie-declaration">
+  { "v": "0.1", "updated": "2026-12-01",
+    "services": [
+      { "id": "google-analytics", "name": "Google Analytics 4", "category": "analytics",
+        "provider": "Google Ireland Ltd", "country": "IE", "transfer": "US (Data Privacy Framework)",
+        "purpose": "Statistiche di visita",
+        "cookies": [{ "name": "_ga", "duration": "2 anni" }, { "name": "_ga_*", "duration": "2 anni" }],
+        "policy": "https://policies.google.com/privacy" },
+      { "id": "youtube", "name": "YouTube", "category": "marketing",
+        "provider": "Google Ireland Ltd", "country": "IE", "transfer": "US (Data Privacy Framework)",
+        "purpose": "Video incorporati",
+        "policy": "https://policies.google.com/privacy" } ] }
+  </script>
+
+  <!-- 3. Il banner (implementazione di riferimento), prima di ogni script di terze parti -->
+  <script>
+    window.legalConsentConfig = {
+      policyVersion: '2026-12-01',
+      cookiePolicyUrl: '#cookie-policy',
+      privacyPolicyUrl: '#privacy',
+      services: JSON.parse(document.querySelector('[data-legal="cookie-declaration"]').textContent).services,
+      reloadOnRevoke: false
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@sitoanorma/cookie-banner@0/dist/cookie-banner.min.js"></script>
+
+  <!-- 4. Script bloccati fino al consenso (sezione 6). G-XXXX è finto: qui non parte nessuna richiesta reale. -->
+  <script type="text/plain" data-legal-category="analytics" data-legal-service="google-analytics">
+    document.getElementById('demo-analytics').textContent = 'attivo: lo script di analisi è partito dopo il consenso';
+  </script>
+
+  <style>
+    body { font: 16px/1.55 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1b2230; }
+    h1 { font-size: 1.7rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    pre { background: #f2f5fb; padding: .8rem; border-radius: .4rem; overflow: auto; }
+    .box { border: 1px solid #d5ddeb; border-radius: .5rem; padding: 1rem; }
+    footer { margin-top: 3rem; border-top: 1px solid #d5ddeb; padding-top: 1rem; font-size: .9rem; }
+    footer a { margin-right: 1rem; }
+    label { display: block; margin: .4rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Esempio completo <code>data-legal</code> 0.1</h1>
+    <p>Ogni parte della pagina usa un pezzo dello standard. Apri gli strumenti per sviluppatori per vedere gli attributi,
+      o incolla <a href="../tools/inspect.js">tools/inspect.js</a> nella console per un riepilogo.</p>
+
+    <h2>Stato del consenso</h2>
+    <div class="box">
+      <p>Script di analisi: <strong id="demo-analytics">bloccato</strong></p>
+      <pre id="demo-state">nessuna scelta</pre>
+      <button type="button" data-legal-action="reopen">Cambia le preferenze</button>
+      <button type="button" onclick="legalConsent.reset()">Cancella la scelta</button>
+    </div>
+
+    <h2>Video bloccato fino al consenso</h2>
+    <iframe data-legal-category="marketing" data-legal-service="youtube" title="Video di esempio"
+            data-legal-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" width="560" height="315"
+            style="max-width:100%;border:0"></iframe>
+
+    <h2>Modulo di contatto</h2>
+    <form data-legal-form="contact" onsubmit="event.preventDefault(); alert('Esempio: niente viene inviato.')">
+      <label>Email <input type="email" name="email" required></label>
+      <label><input type="checkbox" name="privacy" required data-legal-consent="privacy">
+        Ho letto l'<a href="#privacy" data-legal="privacy-policy">informativa privacy</a></label>
+      <label><input type="checkbox" name="newsletter" data-legal-consent="newsletter">
+        Voglio ricevere la newsletter (facoltativo)</label>
+      <button type="submit">Invia</button>
+    </form>
+  </main>
+
+  <footer>
+    <address data-legal="company-info">
+      <span data-legal-field="name">Rossi</span> <span data-legal-field="legal-form">S.r.l.</span> ·
+      P.IVA <span data-legal-field="vat">01234567890</span> ·
+      Sede legale <span data-legal-field="address">Via Roma 1, 20121 Milano (MI)</span> ·
+      REA <span data-legal-field="rea">MI-1234567</span> ·
+      Capitale sociale <span data-legal-field="capital">10.000 € i.v.</span> ·
+      PEC <span data-legal-field="pec">rossi@pec.it</span>
+    </address>
+    <p>
+      <a href="#privacy" data-legal="privacy-policy">Privacy policy</a>
+      <a href="#cookie-policy" data-legal="cookie-policy">Cookie policy</a>
+      <a href="#accessibilita" data-legal="accessibility-statement">Accessibilità</a>
+      <a href="#" data-legal-action="reopen">Preferenze cookie</a>
+    </p>
+  </footer>
+
+  <!-- 5. API ed eventi (sezione 10) -->
+  <script>
+    function mostra(stato) {
+      document.getElementById('demo-state').textContent = stato ? JSON.stringify(stato, null, 2) : 'nessuna scelta';
+    }
+    document.addEventListener('legal:ready', (e) => mostra(e.detail));
+    document.addEventListener('legal:consent', (e) => mostra(e.detail));
+    if (window.legalConsent) mostra(window.legalConsent.get());
+  </script>
+</body>
+</html>

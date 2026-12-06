@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Esempio minimo data-legal</title>
+  <meta name="legal-standard" content="0.1">
+  <script>window.legalConsentConfig = { policyVersion: '2026-12-01', cookiePolicyUrl: '/cookie/' };</script>
+  <script src="https://cdn.jsdelivr.net/npm/@sitoanorma/cookie-banner@0/dist/cookie-banner.min.js"></script>
+  <!-- Google Analytics bloccato fino al consenso: sostituisci G-XXXX con il tuo id -->
+  <script type="text/plain" data-legal-category="analytics" data-legal-service="google-analytics"
+          data-legal-src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
+  <script type="text/plain" data-legal-category="analytics" data-legal-service="google-analytics">
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-XXXX');
+  </script>
+</head>
+<body>
+  <h1>Il mio sito</h1>
+  <footer>
+    <address data-legal="company-info">
+      <span data-legal-field="name">Rossi S.r.l.</span> · P.IVA <span data-legal-field="vat">01234567890</span>
+    </address>
+    <a href="/privacy/" data-legal="privacy-policy">Privacy</a>
+    <a href="/cookie/" data-legal="cookie-policy">Cookie</a>
+    <a href="#" data-legal-action="reopen">Preferenze cookie</a>
+  </footer>
+</body>
+</html>

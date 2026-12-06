@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/sitoanorma/data-legal/main/schema/consent-state.schema.json",
+  "title": "data-legal consent state",
+  "description": "Contenuto di localStorage[\"legal-consent\"] e del cookie legal_consent (codificato con encodeURIComponent). Specifica, sezione 9.",
+  "type": "object",
+  "required": ["v", "id", "at", "policy", "categories"],
+  "properties": {
+    "v": { "type": "string" },
+    "id": { "type": "string", "description": "Casuale, non identifica la persona." },
+    "at": { "type": "string", "format": "date-time" },
+    "policy": { "type": "string", "description": "Versione della cookie policy accettata; stringa vuota se assente." },
+    "categories": {
+      "type": "object",
+      "required": ["necessary", "preferences", "analytics", "marketing"],
+      "properties": {
+        "necessary": { "const": true },
+        "preferences": { "type": "boolean" },
+        "analytics": { "type": "boolean" },
+        "marketing": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

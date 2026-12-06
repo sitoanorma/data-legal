@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Banner scritto a mano con data-legal</title>
+  <meta name="legal-standard" content="0.1">
+  <!--
+    Il markup di un banner proprio, scritto seguendo lo standard. Gli strumenti lo riconoscono dagli attributi.
+    Lo script in fondo è un esempio didattico di poche righe: in produzione usa un banner completo
+    (scadenza a 6 mesi, revoca, versione della policy, accessibilità), per esempio @sitoanorma/cookie-banner.
+  -->
+  <style>
+    [data-legal="cookie-banner"] { position: fixed; inset: auto 1rem 1rem; max-width: 32rem; padding: 1rem;
+      background: #fff; border: 1px solid #ccd; border-radius: .5rem; font: 15px/1.5 system-ui, sans-serif; }
+    [data-legal="cookie-banner"] button { font: inherit; padding: .5rem 1rem; border: 1px solid #1a56db;
+      border-radius: .3rem; background: #1a56db; color: #fff; } /* stessa evidenza per Accetta e Rifiuta */
+  </style>
+</head>
+<body>
+  <div data-legal="cookie-banner" role="region" aria-labelledby="cb-title" hidden>
+    <h2 id="cb-title">Cookie</h2>
+    <p>Usiamo cookie tecnici e, con il tuo consenso, cookie di analisi.
+      <a href="/cookie/" data-legal="cookie-policy">Cookie policy</a></p>
+    <div data-legal="cookie-preferences">
+      <label><input type="checkbox" data-legal-category="necessary" checked disabled> Necessari</label>
+      <label><input type="checkbox" data-legal-category="analytics"> Statistiche</label>
+    </div>
+    <button type="button" data-legal-action="reject">Rifiuta</button>
+    <button type="button" data-legal-action="save">Salva</button>
+    <button type="button" data-legal-action="accept">Accetta</button>
+  </div>
+  <footer><button type="button" data-legal-action="reopen">Preferenze cookie</button></footer>
+
+  <script type="text/plain" data-legal-category="analytics" data-legal-service="google-analytics">
+    console.log('analisi attiva');
+  </script>
+
+  <script>
+    // Didattico: salva lo stato come nella sezione 9 e attiva gli script come nella sezione 6.
+    const banner = document.querySelector('[data-legal="cookie-banner"]');
+    const read = () => { try { return JSON.parse(localStorage.getItem('legal-consent')); } catch { return null; } };
+    function apply(state) {
+      for (const old of document.querySelectorAll('script[type="text/plain"][data-legal-category]')) {
+        if (!old.dataset.legalCategory.split(' ').every((c) => state.categories[c])) continue;
+        const s = document.createElement('script'); s.text = old.text; s.setAttribute('data-legal-activated', '');
+        old.replaceWith(s);
+      }
+    }
+    function choose(categories) {
+      const state = { v: '0.1', id: Math.random().toString(16).slice(2, 10), at: new Date().toISOString(),
+        policy: '2026-12-01', categories: { necessary: true, preferences: false, analytics: false, marketing: false, ...categories } };
+      localStorage.setItem('legal-consent', JSON.stringify(state));
+      document.cookie = 'legal_consent=' + encodeURIComponent(JSON.stringify(state)) + '; Path=/; Max-Age=15552000; SameSite=Lax';
+      banner.hidden = true; apply(state);
+      document.dispatchEvent(new CustomEvent('legal:consent', { detail: state }));
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-legal-action]')?.dataset.legalAction;
+      if (a === 'accept') choose({ preferences: true, analytics: true, marketing: true });
+      if (a === 'reject') choose({});
+      if (a === 'save') choose(Object.fromEntries([...banner.querySelectorAll('input[data-legal-category]')].map((i) => [i.dataset.legalCategory, i.checked])));
+      if (a === 'reopen') banner.hidden = false;
+    });
+    const saved = read(); if (saved) apply(saved); else banner.hidden = false;
+  </script>
+</body>
+</html>
