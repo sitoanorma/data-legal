@@ -1,0 +1,226 @@
+{
+  "$schema": "../schema/policy.schema.json",
+  "v": "0.2",
+  "updated": "2026-11-09T10:00:00+01:00",
+  "locale": "it",
+  "jurisdiction": "IT",
+  "document": {
+    "id": "sitoanorma.it",
+    "version": "2026-11-09",
+    "effective": "2026-11-09",
+    "previous": [
+      { "version": "2026-11-08", "url": "/privacy/2026-11-08/" },
+      { "version": "2026-11-07", "url": "/privacy/2026-11-07/" }
+    ],
+    "template": { "id": "privacy-it-base", "version": "0.1-bozza" },
+    "websites": ["sitoanorma.it"],
+    "urls": {
+      "privacy": "https://sitoanorma.it/privacy/",
+      "cookie": "https://sitoanorma.it/cookie/",
+      "hosted": "https://privacy.sitoanorma.it/sitoanorma.it"
+    }
+  },
+  "controller": {
+    "name": "EDX Media",
+    "legalForm": "S.r.l.s.",
+    "vat": "13762650961",
+    "rea": "LO-2742497",
+    "capital": "3.000 € i.v.",
+    "address": "Via Nino Dall'Oro 14, 26900 Lodi (LO)",
+    "country": "IT",
+    "email": "info@sitoanorma.it"
+  },
+  "authority": { "name": "Garante per la protezione dei dati personali", "url": "https://www.garanteprivacy.it" },
+  "recipients": [
+    {
+      "id": "cloudflare", "short": "Cloudflare", "name": "Cloudflare, Inc.", "category": "hosting",
+      "does": "Hosting del sito e verifica anti-bot (Turnstile)",
+      "country": "US", "role": "processor", "dpa": { "signed": true },
+      "transfer": { "to": ["US"], "safeguard": ["dpf", "scc"] },
+      "logo": "cloudflare", "verified": false
+    },
+    {
+      "id": "ovh", "short": "OVHcloud", "name": "OVH SAS (OVHcloud)", "category": "hosting",
+      "does": "Server del sistema di verifica e casella email, in data center nell'Unione europea",
+      "country": "FR", "dataLocation": ["FR"], "role": "processor", "dpa": { "signed": true }, "logo": "ovh"
+    },
+    {
+      "id": "brevo", "short": "Brevo", "name": "Brevo (Sendinblue SAS)", "category": "marketing",
+      "does": "Invio delle email di conferma, del riepilogo, degli aggiornamenti e dei messaggi del modulo di contatto",
+      "country": "FR", "role": "processor", "dpa": { "signed": true }, "logo": "brevo"
+    },
+    {
+      "id": "stripe", "short": "Stripe", "name": "Stripe Payments Europe, Limited", "category": "pagamenti",
+      "does": "Pagamento degli abbonamenti, controlli antifrode e gestione della fatturazione",
+      "country": "IE", "role": "controller",
+      "transfer": { "to": ["US"], "safeguard": ["dpf", "scc"], "possible": true, "note": "Trasferimenti alla capogruppo negli Stati Uniti" },
+      "logo": "stripe"
+    },
+    {
+      "id": "google", "short": "Google", "name": "Google Ireland Ltd.", "category": "analytics",
+      "does": "Statistiche di visita (Google Analytics, caricato con Google Tag Manager), solo con il consenso",
+      "country": "IE", "role": "processor", "dpa": { "signed": true },
+      "transfer": { "to": ["US"], "safeguard": ["dpf"], "possible": true },
+      "logo": "googleanalytics"
+    },
+    {
+      "id": "sdi", "short": "Agenzia delle Entrate", "name": "Agenzia delle Entrate (Sistema di Interscambio)", "category": "gestionale",
+      "does": "Ricezione e recapito delle fatture elettroniche, per obbligo di legge",
+      "country": "IT", "role": "authority"
+    }
+  ],
+  "purposes": [
+    {
+      "id": "navigazione", "title": "Navigazione del sito",
+      "purpose": "Far funzionare il sito e proteggerlo dagli attacchi.",
+      "basis": "6.1.f", "basisDetail": "Sicurezza e funzionamento del sito (considerando 49)",
+      "data": ["Indirizzo IP", "Data e ora", "Pagina richiesta", "Browser"],
+      "dataCategories": ["technical", "online-identifiers"], "subjects": ["visitors"],
+      "retention": "Secondo i tempi tecnici del fornitore di hosting", "retentionDays": null,
+      "recipients": ["cloudflare"], "provision": "Necessari per visitare il sito.", "templateKey": "navigazione"
+    },
+    {
+      "id": "verifica", "title": "Verifica di un sito",
+      "purpose": "Mostrarti il riepilogo e proteggere il servizio dagli abusi automatici.",
+      "basis": "6.1.f", "basisDetail": "Erogare la verifica gratuita e limitarne gli abusi",
+      "data": ["Dominio cercato", "Indirizzo IP", "Esito della verifica anti-bot"],
+      "dataCategories": ["technical", "online-identifiers"], "subjects": ["visitors"],
+      "retention": "Il dominio cercato non viene associato a te; l'IP serve solo per i limiti di frequenza",
+      "recipients": ["cloudflare", "ovh"], "provision": "Necessari per usare la verifica.", "services": ["turnstile"]
+    },
+    {
+      "id": "richiesta", "title": "Richiesta di controllo di un sito",
+      "purpose": "Confermare la richiesta, controllare il sito e mandarti il riepilogo.",
+      "basis": "6.1.b",
+      "data": ["Email", "Dominio", "Data della richiesta e della conferma", "Pagina di arrivo e campagna di provenienza", "Impronta non reversibile dell'IP"],
+      "dataCategories": ["contact", "usage", "online-identifiers"], "subjects": ["prospects"],
+      "retention": "Non confermate: 7 giorni. Confermate: 24 mesi", "retentionDays": 730,
+      "recipients": ["cloudflare", "ovh", "brevo"], "doubleOptIn": true,
+      "provision": "Facoltativi, ma senza l'email non possiamo mandarti il riepilogo."
+    },
+    {
+      "id": "contatti", "title": "Modulo di contatto",
+      "purpose": "Risponderti e preparare un'offerta.",
+      "basis": "6.1.b",
+      "data": ["Nome", "Email", "Azienda, telefono e sito, se li indichi", "Messaggio", "Pagina di arrivo e campagna di provenienza"],
+      "dataCategories": ["identification", "contact", "communications", "usage"], "subjects": ["prospects"],
+      "retention": "24 mesi dall'invio, salvo che nasca un contratto", "retentionDays": 730,
+      "recipients": ["cloudflare", "ovh", "brevo"],
+      "provision": "Facoltativi, ma senza nome, email e messaggio non possiamo risponderti.", "templateKey": "contatti"
+    },
+    {
+      "id": "aggiornamenti", "title": "Rapporto annuale, aggiornamenti e corsi",
+      "purpose": "Mandarti quello a cui ti iscrivi: rapporto annuale, aggiornamenti su norme, scadenze e servizi, avviso di apertura dei corsi.",
+      "basis": "6.1.a",
+      "data": ["Email", "Argomenti scelti e pagina di iscrizione", "Pagina di arrivo e campagna di provenienza", "Data della richiesta e della conferma", "Impronta non reversibile dell'IP"],
+      "dataCategories": ["contact", "usage", "online-identifiers"], "subjects": ["subscribers"],
+      "retention": "Non confermate: 7 giorni. Confermate: fino alla revoca (la conferma resta come prova del consenso)", "retentionDays": null,
+      "recipients": ["cloudflare", "ovh", "brevo"], "doubleOptIn": true,
+      "provision": "Facoltativo: se non ti iscrivi non ricevi gli aggiornamenti, senza altre conseguenze."
+    },
+    {
+      "id": "ricontrollo", "title": "Ricontrollo gratuito",
+      "purpose": "Ricontrollare il sito dopo sei mesi e mandarti il nuovo riepilogo, come promesso alla richiesta.",
+      "basis": "6.1.b",
+      "data": ["Email e dominio della richiesta confermata"],
+      "dataCategories": ["contact"], "subjects": ["prospects"],
+      "retention": "Come le richieste confermate", "retentionDays": 730,
+      "recipients": ["ovh", "brevo"]
+    },
+    {
+      "id": "account", "title": "Area clienti e abbonamento",
+      "purpose": "Darti accesso all'area clienti, gestire l'abbonamento e controllare i siti indicati.",
+      "basis": "6.1.b",
+      "data": ["Email", "Nome, azienda e partita IVA, se li indichi", "Siti seguiti e risultati dei controlli", "Stato dell'abbonamento", "Data degli accessi", "Pagina di arrivo e campagna di provenienza del primo accesso e dell'ordine"],
+      "dataCategories": ["identification", "contact", "contract", "usage"], "subjects": ["customers"],
+      "retention": "Per la durata dell'abbonamento; di ogni sito teniamo solo l'ultimo controllo", "retentionDays": null,
+      "recipients": ["cloudflare", "ovh", "brevo", "stripe"],
+      "provision": "Necessari per attivare e usare l'abbonamento.", "services": ["sa-session", "stripe"]
+    },
+    {
+      "id": "fatturazione", "title": "Pagamenti e fatture",
+      "purpose": "Incassare l'abbonamento ed emettere le fatture.",
+      "basis": "6.1.c", "basisDetail": "Art. 2220 c.c.; DPR 633/1972",
+      "data": ["Ragione sociale e indirizzo", "Partita IVA", "Codice destinatario o PEC per la fattura elettronica", "Esito dei pagamenti (non vediamo i dati della carta)"],
+      "dataCategories": ["identification", "billing", "financial"], "subjects": ["customers"],
+      "retention": "10 anni (art. 2220 c.c.)", "retentionDays": 3653,
+      "recipients": ["stripe", "sdi"], "provision": "Obbligatori per legge per fatturare."
+    },
+    {
+      "id": "statistiche", "title": "Statistiche di visita",
+      "purpose": "Capire come viene usato il sito. Solo dopo «Accetta» nel banner.",
+      "basis": "6.1.a",
+      "data": ["Identificativi dei cookie di Google Analytics", "Pagine viste", "Eventi dei moduli e degli strumenti", "Pagina di arrivo e campagna di provenienza", "Dati tecnici del dispositivo", "Area geografica approssimativa"],
+      "dataCategories": ["online-identifiers", "usage", "technical", "location"], "subjects": ["visitors"],
+      "retention": "Dati in Google Analytics: 14 mesi. Cookie _ga: fino a 13 mesi", "retentionDays": 426,
+      "recipients": ["google"], "consentCategory": "analytics", "services": ["google-analytics"],
+      "provision": "Facoltativo: se rifiuti nel banner il sito funziona allo stesso modo."
+    }
+  ],
+  "cookies": {
+    "banner": "sitoanorma-banner",
+    "consentDuration": 12,
+    "services": [
+      {
+        "id": "sitoanorma-banner", "name": "Scelta sui cookie", "category": "necessary", "firstParty": true, "consent": false,
+        "purpose": "Ricorda la tua scelta sul banner, per non chiedertela a ogni pagina.",
+        "storage": [{ "type": "localStorage", "name": "sa-consenso", "purpose": "Scelta sul banner" }]
+      },
+      {
+        "id": "sa-provenienza", "name": "Pagina di arrivo", "category": "necessary", "firstParty": true, "consent": false,
+        "purpose": "Ricorda la pagina e la campagna di arrivo, senza identificativi; arriva a noi solo con i moduli.",
+        "storage": [{ "type": "sessionStorage", "name": "sa-provenienza", "purpose": "Fino alla chiusura della scheda" }]
+      },
+      {
+        "id": "sa-session", "name": "Sessione dell'area clienti", "category": "necessary", "firstParty": true, "consent": false,
+        "purpose": "Ti tiene collegato all'area clienti.",
+        "cookies": [{ "name": "sa_session", "duration": "30 giorni, o finché non esci", "days": 30, "when": "Solo quando entri nell'area clienti" }]
+      },
+      {
+        "id": "turnstile", "name": "Cloudflare Turnstile", "category": "necessary", "recipient": "cloudflare", "consent": false,
+        "provider": "Cloudflare, Inc.", "country": "US", "transfer": "Data Privacy Framework e clausole contrattuali tipo",
+        "purpose": "Verifica anti-bot dei moduli."
+      },
+      {
+        "id": "stripe", "name": "Stripe (antifrode)", "category": "necessary", "recipient": "stripe", "consent": false,
+        "provider": "Stripe Payments Europe, Limited", "country": "IE",
+        "purpose": "Prevenzione delle frodi nei pagamenti con carta.",
+        "cookies": [
+          { "name": "__stripe_mid", "duration": "1 anno", "days": 365, "when": "Pagina di pagamento" },
+          { "name": "__stripe_sid", "duration": "30 minuti", "days": 0, "when": "Pagina di pagamento" }
+        ],
+        "policy": "https://stripe.com/it/privacy"
+      },
+      {
+        "id": "google-analytics", "name": "Google Analytics 4", "category": "analytics", "recipient": "google", "consent": true,
+        "provider": "Google Ireland Ltd.", "country": "IE", "transfer": "Possibile trasferimento verso gli Stati Uniti sulla base del Data Privacy Framework",
+        "purpose": "Statistiche di visita.",
+        "cookies": [
+          { "name": "_ga", "duration": "Fino a 13 mesi", "days": 395, "when": "Solo dopo «Accetta»" },
+          { "name": "_ga_*", "duration": "Fino a 13 mesi", "days": 395, "when": "Solo dopo «Accetta»" }
+        ],
+        "policy": "https://policies.google.com/privacy"
+      }
+    ]
+  },
+  "rights": [
+    { "id": "access", "article": "15" },
+    { "id": "rectification", "article": "16" },
+    { "id": "erasure", "article": "17" },
+    { "id": "restriction", "article": "18" },
+    { "id": "portability", "article": "20" },
+    { "id": "objection", "article": "21" },
+    { "id": "withdraw", "article": "7.3" },
+    { "id": "complaint", "article": "77" }
+  ],
+  "sellsData": false,
+  "profiling": false,
+  "automatedDecisions": false,
+  "security": ["HTTPS ovunque", "Impronta non reversibile dell'IP al posto dell'IP", "Accesso all'area clienti con link via email, cookie HttpOnly", "Dati su fornitori con DPA e data center UE dove possibile"],
+  "sections": [
+    {
+      "id": "sources", "title": "Dati dei siti controllati",
+      "text": "Il nostro sistema controlla in automatico pagine pubbliche di siti web e registra ciò che vede un qualsiasi visitatore (cookie, servizi caricati, link e testo del footer, configurazione HTTPS). Il footer può contenere dati di persone fisiche. Sul sito mostriamo solo un riepilogo per aree, senza dati personali."
+    }
+  ]
+}

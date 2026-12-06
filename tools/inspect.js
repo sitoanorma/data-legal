@@ -1,5 +1,5 @@
 /*!
- * data-legal inspect 0.1 · CC0 · https://github.com/sitoanorma/data-legal
+ * data-legal inspect 0.1 · CC-BY-4.0 · https://github.com/sitoanorma/data-legal
  *
  * Riepilogo di quello che una pagina dichiara con lo standard data-legal, e dei problemi di markup.
  * Uso: incolla questo file nella console del browser sulla pagina da controllare.

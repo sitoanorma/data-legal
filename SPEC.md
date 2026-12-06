@@ -1,6 +1,6 @@
 # Specifica `data-legal` 0.1
 
-**Stato:** bozza stabile · **Versione:** 0.1 · **Aggiornata:** 2026-12-06 · **Licenza:** [CC0 1.0](LICENSE)
+**Stato:** bozza stabile · **Versione:** 0.1 · **Aggiornata:** 2026-12-06 · **Licenza:** [CC BY 4.0](LICENSE)
 English: [SPEC.en.md](SPEC.en.md)
 
 `data-legal` è un vocabolario di attributi HTML per marcare le parti «legali» di un sito web: banner dei cookie,

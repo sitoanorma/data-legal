@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="SPEC.md"><img alt="Specifica 0.1" src="https://img.shields.io/badge/specifica-0.1-1a56db"></a>
-  <a href="LICENSE"><img alt="Licenza CC0" src="https://img.shields.io/badge/licenza-CC0-1a56db"></a>
+  <a href="LICENSE"><img alt="Licenza CC BY 4.0" src="https://img.shields.io/badge/licenza-CC_BY_4.0-1a56db"></a>
   <a href="https://sitoanorma.it/documentazione/sviluppo/standard-data-legal/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><img alt="Documentazione" src="https://img.shields.io/badge/docs-sitoanorma.it-1a56db"></a>
 </p>
 
@@ -109,8 +109,8 @@ Proposte, dubbi e nuovi servizi per il registro: [issue](https://github.com/sito
 
 ## Licenza
 
-Specifica, esempi, schemi e registro: [CC0 1.0](LICENSE), pubblico dominio. Puoi usarli, copiarli e implementarli
-senza chiedere e senza citare.
+Specifica, esempi, schemi e registro: [CC BY 4.0](LICENSE). Puoi usarli, copiarli, modificarli e implementarli anche a
+fini commerciali, purché citi SitoANorma (Magazzini UFO) come fonte con un link a https://sitoanorma.it e indichi le modifiche.
 
 ---
 

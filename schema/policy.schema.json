@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/sitoanorma/data-legal/main/schema/policy.schema.json",
+  "title": "data-legal policy",
+  "description": "BOZZA. Descrizione strutturata dei trattamenti di un titolare: una sola fonte per inventario dei fornitori, informativa privacy e cookie policy generate, pagina ospitata (privacy.sitoanorma.it/<dominio>), web component, sincronizzazione del plugin WordPress, elenco servizi del banner e registro dei trattamenti (art. 30). Evoluzione di StructuredPolicy (sitoanorma.it/src/lib/policy/standard.ts): stessi nomi dove possibile. I testi legali NON stanno qui: li mettono i modelli (template) usando questi dati come variabili.",
+  "type": "object",
+  "required": ["v", "updated", "locale", "document", "controller", "recipients", "purposes", "rights"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "v": { "type": "string", "description": "Versione di questo schema (schemaVersion). Segue la specifica data-legal.", "examples": ["0.2"] },
+    "updated": { "type": "string", "format": "date-time", "description": "Ultima modifica dei dati (updatedAt). Data e ora ISO 8601." },
+    "locale": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "description": "Lingua dei testi liberi del documento (BCP 47). Le traduzioni sono documenti separati con lo stesso document.id.", "examples": ["it", "it-IT"] },
+    "jurisdiction": { "type": "string", "description": "Paese della normativa nazionale applicata (ISO 3166-1 alpha-2). Determina l'autorità di controllo predefinita e i riferimenti di legge.", "default": "IT" },
+
+    "document": {
+      "type": "object",
+      "description": "Identità e versione del documento pubblicato.",
+      "required": ["id", "version", "effective"],
+      "properties": {
+        "id": { "type": "string", "description": "Identificativo stabile, di norma il dominio principale.", "examples": ["sitoanorma.it"] },
+        "version": { "type": "string", "description": "Versione pubblicata del contenuto (data o semver). Finisce in consent-state.policy.", "examples": ["2026-11-09"] },
+        "effective": { "type": "string", "format": "date", "description": "In vigore dal." },
+        "previous": { "type": "array", "items": { "type": "object", "required": ["version", "url"], "properties": { "version": { "type": "string" }, "url": { "type": "string", "format": "uri-reference" } } }, "description": "Storico delle versioni precedenti." },
+        "template": {
+          "type": "object",
+          "description": "Modello di testo usato per generare l'informativa (testi forniti dagli avvocati, con variabili).",
+          "required": ["id", "version"],
+          "properties": {
+            "id": { "type": "string", "examples": ["privacy-it-base"] },
+            "version": { "type": "string", "description": "templateVersion: cambia quando cambia il testo legale, anche se i dati restano uguali." },
+            "reviewedBy": { "type": "string", "description": "Studio o professionista che ha validato il modello." },
+            "reviewedAt": { "type": "string", "format": "date" }
+          }
+        },
+        "websites": { "type": "array", "items": { "type": "string" }, "description": "Domini a cui si applica." },
+        "urls": {
+          "type": "object",
+          "properties": {
+            "privacy": { "type": "string", "format": "uri-reference" },
+            "cookie": { "type": "string", "format": "uri-reference" },
+            "hosted": { "type": "string", "format": "uri", "description": "Copia ospitata, es. https://privacy.sitoanorma.it/<dominio>" }
+          }
+        }
+      }
+    },
+
+    "controller": { "$ref": "#/$defs/party", "description": "Titolare del trattamento (art. 13.1.a). Campi allineati a data-legal-field (specifica, sezione 7)." },
+    "jointControllers": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/party" }], "properties": { "arrangement": { "type": "string", "description": "Contenuto essenziale dell'accordo (art. 26.2)." } } } },
+    "representative": { "$ref": "#/$defs/party", "description": "Rappresentante nell'UE (art. 27), solo per titolari extra UE." },
+    "dpo": {
+      "type": "object",
+      "description": "Responsabile della protezione dei dati (art. 37-39). Assente se non nominato.",
+      "required": ["email"],
+      "properties": {
+        "name": { "type": "string", "description": "Facoltativo: basta il contatto." },
+        "email": { "type": "string", "format": "email" },
+        "pec": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" }
+      }
+    },
+    "privacyContact": { "type": "string", "description": "Canale per esercitare i diritti, se diverso dall'email del titolare (email o URL di un modulo)." },
+    "authority": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": { "name": { "type": "string" }, "url": { "type": "string", "format": "uri" } },
+      "description": "Autorità di controllo per il reclamo (art. 77)."
+    },
+
+    "recipients": {
+      "type": "array",
+      "description": "Fornitori e altri destinatari: l'inventario dei dati. Uno per società/servizio, riferito dalle finalità tramite id.",
+      "items": { "$ref": "#/$defs/recipient" }
+    },
+    "recipientCategories": {
+      "type": "array",
+      "description": "Categorie di destinatari non nominati singolarmente (art. 13.1.e consente le categorie): consulenti, commercialista, autorità.",
+      "items": { "type": "object", "required": ["id", "label"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "role": { "$ref": "#/$defs/role" } } }
+    },
+    "purposes": {
+      "type": "array",
+      "description": "Attività di trattamento. Ogni voce produce una scheda dell'informativa e una riga del registro art. 30.",
+      "items": { "$ref": "#/$defs/purpose" }
+    },
+    "cookies": {
+      "type": "object",
+      "description": "Cookie e altri strumenti di tracciamento. services segue cookie-declaration.schema.json: lo stesso elenco va al banner.",
+      "properties": {
+        "banner": { "type": "string", "description": "Banner in uso (id del servizio in services o nome)." },
+        "consentDuration": { "type": "integer", "minimum": 1, "description": "Mesi di validità della scelta prima di richiederla (Linee guida Garante 2021: non prima di 6)." },
+        "services": { "type": "array", "items": { "$ref": "#/$defs/trackingService" } }
+      }
+    },
+    "rights": {
+      "type": "array",
+      "description": "Diritti dell'interessato. Normalmente l'elenco completo; il testo viene dal modello, qui solo id e articolo.",
+      "items": {
+        "type": "object",
+        "required": ["id", "article"],
+        "properties": {
+          "id": { "enum": ["access", "rectification", "erasure", "restriction", "portability", "objection", "withdraw", "complaint", "automated"] },
+          "article": { "type": "string", "examples": ["15", "7.3"] },
+          "title": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "sellsData": { "type": "boolean", "description": "Cessione dei dati a terzi a fini commerciali." },
+    "profiling": { "type": "boolean" },
+    "automatedDecisions": { "type": "boolean", "description": "Decisioni unicamente automatizzate (art. 22, 13.2.f). Se true serve automatedLogic." },
+    "automatedLogic": { "type": "string" },
+    "security": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Misure tecniche e organizzative (art. 30.1.g), descrizione generale. Non compare nell'informativa per default."
+    },
+    "sections": {
+      "type": "array",
+      "description": "Sezioni libere (es. dati raccolti da altre fonti, art. 14).",
+      "items": { "type": "object", "required": ["id", "title", "text"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" } } }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Testi scritti a mano delle sei schede «In breve». Facoltativi: senza, il renderer li ricava.",
+      "propertyNames": { "enum": ["who", "data", "why", "retention", "recipients", "rights"] },
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "automatedDecisions": { "const": true } }, "required": ["automatedDecisions"] }, "then": { "required": ["automatedLogic"] } }
+  ],
+
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+([-_][a-z0-9]+)*$" },
+    "country": { "type": "string", "pattern": "^([A-Z]{2}|EU|\\?)$", "description": "ISO 3166-1 alpha-2; EU se si sa solo che è nell'Unione; ? = da verificare (UNKNOWN_COUNTRY dell'inventario)." },
+    "role": { "enum": ["processor", "controller", "joint", "self", "authority"], "description": "Come nell'inventario: processor = responsabile (art. 28, serve DPA); controller = titolare autonomo; joint = contitolare (art. 26); self = software gestito dal titolare, nessun destinatario; authority = autorità pubblica." },
+    "legalBasis": { "enum": ["6.1.a", "6.1.b", "6.1.c", "6.1.d", "6.1.e", "6.1.f"] },
+    "category": { "$ref": "cookie-declaration.schema.json#/$defs/category" },
+
+    "party": {
+      "type": "object",
+      "required": ["name", "address", "email"],
+      "properties": {
+        "name": { "type": "string", "description": "Ragione sociale o nome (data-legal-field name; legalName in StructuredPolicy)." },
+        "legalForm": { "type": "string" },
+        "vat": { "type": "string" },
+        "taxCode": { "type": "string" },
+        "rea": { "type": "string" },
+        "capital": { "type": "string" },
+        "address": { "type": "string" },
+        "country": { "$ref": "#/$defs/country" },
+        "email": { "type": "string", "format": "email" },
+        "pec": { "type": "string" },
+        "phone": { "type": "string" }
+      }
+    },
+
+    "transfer": {
+      "type": "object",
+      "description": "Trasferimento fuori dallo SEE (art. 44-49).",
+      "required": ["to", "safeguard"],
+      "properties": {
+        "to": { "type": "array", "items": { "$ref": "#/$defs/country" }, "minItems": 1 },
+        "safeguard": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["adequacy", "dpf", "scc", "bcr", "derogation", "to-verify"] },
+          "description": "adequacy = decisione di adeguatezza (art. 45); dpf = EU-US Data Privacy Framework; scc = clausole contrattuali tipo (art. 46.2.c); bcr = norme vincolanti d'impresa (art. 47); derogation = deroghe art. 49; to-verify = non ancora verificato (lo genera l'inventario)."
+        },
+        "possible": { "type": "boolean", "description": "true se il trasferimento è solo eventuale (es. capogruppo USA di una società UE)." },
+        "note": { "type": "string" },
+        "documentUrl": { "type": "string", "format": "uri", "description": "Dove ottenere copia delle garanzie (art. 13.1.f)." }
+      }
+    },
+
+    "recipient": {
+      "type": "object",
+      "required": ["id", "name", "role"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Id del catalogo fornitori (lib/tools/fornitori.ts) o custom-<n>; uguale a data-legal-service quando il fornitore carica script." },
+        "short": { "type": "string" },
+        "name": { "type": "string", "description": "Ragione sociale della società con cui si ha il contratto (EU_ENTITIES)." },
+        "category": { "type": "string", "description": "Categoria dell'inventario: hosting, sito, email, marketing, analytics, consenso, contenuti, pagamenti, assistenza, collaborazione, gestionale, ia." },
+        "does": { "type": "string", "description": "Cosa fa per il titolare (CATEGORY_DOES)." },
+        "country": { "$ref": "#/$defs/country", "description": "Sede della società contraente." },
+        "dataLocation": { "type": "array", "items": { "$ref": "#/$defs/country" }, "description": "Dove risiedono i dati, se diverso dalla sede." },
+        "role": { "$ref": "#/$defs/role" },
+        "dpa": {
+          "type": "object",
+          "description": "Contratto art. 28 (solo role=processor).",
+          "properties": { "signed": { "type": "boolean" }, "date": { "type": "string", "format": "date" }, "url": { "type": "string", "format": "uri" } }
+        },
+        "transfer": { "$ref": "#/$defs/transfer" },
+        "privacyUrl": { "type": "string", "format": "uri" },
+        "logo": { "type": "string" },
+        "verified": { "type": "boolean", "description": "Sede, ruolo e trasferimenti controllati sul contratto, non solo dedotti dal catalogo." }
+      },
+      "allOf": [
+        { "if": { "properties": { "role": { "const": "self" } } }, "then": { "not": { "required": ["transfer"] } } }
+      ]
+    },
+
+    "purpose": {
+      "type": "object",
+      "required": ["id", "title", "purpose", "basis", "data", "subjects", "retention"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "description": "Quando succede, dal punto di vista di chi legge." },
+        "purpose": { "type": "string" },
+        "basis": { "$ref": "#/$defs/legalBasis" },
+        "basisDetail": { "type": "string", "description": "Per 6.1.f: il legittimo interesse perseguito (art. 13.1.d). Per 6.1.c: la norma." },
+        "lia": { "type": "string", "format": "uri-reference", "description": "Valutazione del bilanciamento per 6.1.f (documento interno)." },
+        "data": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "Dati trattati, in parole semplici (come in StructuredPolicy)." },
+        "dataCategories": {
+          "type": "array",
+          "items": { "enum": ["identification", "contact", "technical", "usage", "location", "financial", "billing", "contract", "communications", "professional", "online-identifiers", "special", "judicial"] },
+          "description": "Categorie normalizzate, per registro, infografica e controlli. special = art. 9, judicial = art. 10."
+        },
+        "specialBasis": { "type": "string", "description": "Condizione dell'art. 9.2 se dataCategories contiene special.", "pattern": "^9\\.2\\.[a-j]$" },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["visitors", "users", "customers", "prospects", "subscribers", "employees", "candidates", "suppliers", "minors", "third-parties"] },
+          "description": "Categorie di interessati (art. 30.1.c)."
+        },
+        "source": { "enum": ["subject", "third-party", "public"], "default": "subject", "description": "third-party o public = informativa art. 14." },
+        "retention": { "type": "string", "description": "Testo per l'informativa." },
+        "retentionDays": { "type": ["integer", "null"], "minimum": 0, "description": "Durata massima in giorni, se esprimibile; null = fino a revoca o evento." },
+        "recipients": { "type": "array", "items": { "type": "string" }, "description": "id di recipients o recipientCategories." },
+        "provision": { "type": "string", "description": "Obbligatorio o facoltativo e conseguenze del rifiuto (art. 13.2.e)." },
+        "doubleOptIn": { "type": "boolean" },
+        "consentCategory": { "$ref": "#/$defs/category", "description": "Se la finalità dipende dal banner, la sua categoria." },
+        "services": { "type": "array", "items": { "type": "string" }, "description": "id di cookies.services coinvolti." },
+        "templateKey": { "type": "string", "description": "Modello di finalità da cui deriva (PURPOSES del generatore), per aggiornare i testi col modello." }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "const": "6.1.f" } } }, "then": { "required": ["basisDetail"] } },
+        { "if": { "properties": { "dataCategories": { "contains": { "const": "special" } } }, "required": ["dataCategories"] }, "then": { "required": ["specialBasis"] } }
+      ]
+    },
+
+    "trackingService": {
+      "allOf": [{ "$ref": "cookie-declaration.schema.json#/$defs/service" }],
+      "properties": {
+        "recipient": { "type": "string", "description": "id di recipients che riceve i dati (assente se prima parte)." },
+        "firstParty": { "type": "boolean" },
+        "consent": { "type": "boolean", "description": "Richiede consenso. false solo per category necessary." },
+        "cookies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "duration": { "type": "string" },
+              "days": { "type": "integer", "minimum": 0, "description": "0 = di sessione (come services.json)." },
+              "purpose": { "type": "string" },
+              "when": { "type": "string", "description": "Quando viene impostato." }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "category": { "const": "necessary" } } },
+      "then": { "properties": { "consent": { "const": false } } },
+      "else": { "properties": { "consent": { "const": true } } }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # `data-legal` specification 0.1
 
-**Status:** stable draft · **Version:** 0.1 · **Updated:** 2026-12-06 · **License:** [CC0 1.0](LICENSE)
+**Status:** stable draft · **Version:** 0.1 · **Updated:** 2026-12-06 · **License:** [CC BY 4.0](LICENSE)
 Italiano: [SPEC.md](SPEC.md) (the Italian text is the reference; this is a faithful translation)
 
 `data-legal` is a vocabulary of HTML attributes for marking up the "legal" parts of a website: the cookie banner,

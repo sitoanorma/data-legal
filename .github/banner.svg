@@ -23,6 +23,6 @@
   <g fill="#fff" font-family="Inter,'Segoe UI',system-ui,-apple-system,sans-serif">
     <text x="320" y="190" font-size="84" font-weight="800" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="-2">data-legal</text>
     <text x="324" y="246" font-size="30" font-weight="500" fill="#dbe7ff">Lo standard aperto per banner, consenso e dati legali</text>
-    <text x="324" y="290" font-size="22" fill="#a9c1ff">Attributi HTML · Licenza CC0 · Bozza 0.1 · di SitoANorma</text>
+    <text x="324" y="290" font-size="22" fill="#a9c1ff">Attributi HTML · Licenza CC BY 4.0 · Bozza 0.1 · di SitoANorma</text>
   </g>
 </svg>

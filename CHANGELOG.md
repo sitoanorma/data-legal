@@ -3,6 +3,10 @@
 Modifiche alla specifica `data-legal`. Le versioni seguono il numero in `<meta name="legal-standard">`: dentro la stessa
 versione si aggiungono solo precisazioni compatibili con le implementazioni esistenti.
 
+## Non rilasciato
+
+- Licenza cambiata da CC0 1.0 a CC BY 4.0: chi riusa specifica, esempi, schemi e registro deve citare la fonte.
+
 ## 0.1 — 2026-12-06 (bozza stabile)
 
 Prima pubblicazione su GitHub. Rispetto alla bozza 0.1 del 2026-11-28 la specifica scrive le scelte già fatte

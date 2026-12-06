@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="SPEC.en.md"><img alt="Spec 0.1" src="https://img.shields.io/badge/spec-0.1-1a56db"></a>
-  <a href="LICENSE"><img alt="License CC0" src="https://img.shields.io/badge/license-CC0-1a56db"></a>
+  <a href="LICENSE"><img alt="License CC BY 4.0" src="https://img.shields.io/badge/license-CC_BY_4.0-1a56db"></a>
 </p>
 
 Italiano: [README.md](README.md)
@@ -92,7 +92,7 @@ Code, Codex, Cursor and other agents: `npx skills add sitoanorma/skills`.
 
 ## License
 
-Spec, examples, schemas and registry: [CC0 1.0](LICENSE), public domain.
+Spec, examples, schemas and registry: [CC BY 4.0](LICENSE). You may use, copy, adapt and implement them, commercially too, as long as you credit SitoANorma (Magazzini UFO) with a link to https://sitoanorma.it and indicate changes.
 
 ---
 
