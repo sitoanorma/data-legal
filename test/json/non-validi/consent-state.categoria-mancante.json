@@ -1,0 +1,11 @@
+{
+  "v": "0.1",
+  "id": "a1b2c3d4",
+  "at": "2026-11-28T10:00:00Z",
+  "policy": "",
+  "categories": {
+    "necessary": true,
+    "preferences": false,
+    "analytics": true
+  }
+}

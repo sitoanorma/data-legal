@@ -37,6 +37,9 @@ banners, scanners, extensions and AI agents find them without guessing.
 > The standard **declares, it does not certify**: using it doesn't make a site compliant. Whoever reads it compares what
 > the site declares with what it actually does.
 
+**Status: public draft 0.1.** SitoANorma packages already use this vocabulary, but it may change before 1.0. We don't know of
+implementations by others yet: if you write one, your remarks carry weight. The Italian text is normative; the English one is complete.
+
 ## At a glance
 
 | Attribute | Where | Values |
@@ -57,13 +60,15 @@ Consent state in `localStorage["legal-consent"]` and the `legal_consent` cookie;
 
 | File | |
 | --- | --- |
-| [SPEC.en.md](SPEC.en.md) · [SPEC.md](SPEC.md) | the full specification (Italian is the reference text) |
+| [SPEC.en.md](SPEC.en.md) · [SPEC.md](SPEC.md) | the full specification, with conformance, security, privacy and relationship with Consent Mode, TCF, GPC and schema.org |
+| [vocabulary.json](vocabulary.json) | machine-readable attributes and values |
 | [examples/minimo.html](examples/minimo.html) | the minimum for a site with Google Analytics |
 | [examples/completo.html](examples/completo.html) | every part of the standard, with live consent state |
 | [examples/banner-scritto-a-mano.html](examples/banner-scritto-a-mano.html) | a hand-written banner using the attributes |
-| [tools/inspect.js](tools/inspect.js) | paste into the console: summary of what a page declares and markup problems |
+| [tools/](tools/README.md) | `inspect.js` to paste into the console, a validator for HTML and JSON files, an automated test for banners (in Italian) |
+| [test/](test/) | valid and invalid pages and JSON, with the expected result |
 | [services.json](services.json) | registry of service ids with provider, cookies and hosts |
-| [schema/](schema/) | JSON Schemas for the service declaration, consent state and registry |
+| [schema/](schema/) | JSON Schemas for the service declaration, consent state and registry. `policy.schema.json` is an experiment, not part of 0.1 |
 
 ## How to use it
 
@@ -76,12 +81,13 @@ implementation: one JavaScript file, no dependencies, free.
 ```
 
 **With your own banner.** Put the attributes on your markup and follow sections 6 (blocking), 9 (state) and 10 (API)
-of the [spec](SPEC.en.md).
+of the [spec](SPEC.en.md). `npm run banner -- path/to/banner.js` tests the result in Chrome.
 
 **With an AI agent.** The [sitoanorma/skills](https://github.com/sitoanorma/skills) skill teaches the standard to Claude
 Code, Codex, Cursor and other agents: `npx skills add sitoanorma/skills`.
 
-**To check a page.** Paste [tools/inspect.js](tools/inspect.js) into the browser console.
+**To check a page.** Paste [tools/inspect.js](tools/inspect.js) into the browser console, or run
+`npm run validate -- page.html`.
 
 ## Implementations
 
@@ -93,6 +99,7 @@ Code, Codex, Cursor and other agents: `npx skills add sitoanorma/skills`.
 ## License
 
 Spec, examples, schemas and registry: [CC BY 4.0](LICENSE). You may use, copy, adapt and implement them, commercially too, as long as you credit SitoANorma (Magazzini UFO) with a link to https://sitoanorma.it and indicate changes.
+Attribution concerns those who republish these files. Writing the attributes in a site, or a program that reads them, needs none.
 
 ---
 

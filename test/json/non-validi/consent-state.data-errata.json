@@ -1,0 +1,12 @@
+{
+  "v": "0.1",
+  "id": "a1b2c3d4",
+  "at": "ieri",
+  "policy": "",
+  "categories": {
+    "necessary": true,
+    "preferences": false,
+    "analytics": true,
+    "marketing": false
+  }
+}

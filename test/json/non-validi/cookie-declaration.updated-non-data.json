@@ -1,0 +1,11 @@
+{
+  "v": "0.1",
+  "updated": "2.0",
+  "services": [
+    {
+      "id": "hotjar",
+      "name": "Hotjar",
+      "category": "analytics"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/services.schema.json",
   "v": "0.1",
-  "updated": "2026-12-06",
+  "updated": "2026-12-23",
   "services": [
     {
       "id": "google-analytics",
@@ -395,7 +395,8 @@
           "days": 180
         },
         {
-          "name": "YSC"
+          "name": "YSC",
+          "days": 0
         }
       ],
       "hosts": [

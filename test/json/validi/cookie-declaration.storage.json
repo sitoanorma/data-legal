@@ -1,0 +1,17 @@
+{
+  "v": "0.1",
+  "updated": "2026-12-01",
+  "services": [
+    {
+      "id": "hotjar",
+      "name": "Hotjar",
+      "category": "analytics",
+      "storage": [
+        {
+          "type": "indexedDB",
+          "name": "hj"
+        }
+      ]
+    }
+  ]
+}

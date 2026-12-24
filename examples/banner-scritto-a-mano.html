@@ -7,7 +7,7 @@
   <!--
     Il markup di un banner proprio, scritto seguendo lo standard. Gli strumenti lo riconoscono dagli attributi.
     Lo script in fondo è un esempio didattico di poche righe: in produzione usa un banner completo
-    (scadenza a 6 mesi, revoca, versione della policy, accessibilità), per esempio @sitoanorma/cookie-banner.
+    (iframe, API, accessibilità, cancellazione dei cookie), per esempio @sitoanorma/cookie-banner.
   -->
   <style>
     [data-legal="cookie-banner"] { position: fixed; inset: auto 1rem 1rem; max-width: 32rem; padding: 1rem;
@@ -36,32 +36,66 @@
   </script>
 
   <script>
-    // Didattico: salva lo stato come nella sezione 9 e attiva gli script come nella sezione 6.
+    // Didattico: salva lo stato come nella sezione 9, attiva gli script come nella 6 e revoca come nella 11.
+    // Lascia fuori iframe e segnaposto, API window.legalConsent, gestione del focus e cancellazione dei cookie dichiarati.
+    const POLICY = '2026-12-01';
     const banner = document.querySelector('[data-legal="cookie-banner"]');
-    const read = () => { try { return JSON.parse(localStorage.getItem('legal-consent')); } catch { return null; } };
-    function apply(state) {
+    function read() {
+      try {
+        const s = JSON.parse(localStorage.getItem('legal-consent'));
+        const end = new Date(s.at);
+        end.setMonth(end.getMonth() + 6);
+        return s.categories && s.policy === POLICY && end > new Date() ? s : null; // assente, scaduta o policy cambiata
+      } catch { return null; }
+    }
+    async function apply(state) {
       for (const old of document.querySelectorAll('script[type="text/plain"][data-legal-category]')) {
-        if (!old.dataset.legalCategory.split(' ').every((c) => state.categories[c])) continue;
-        const s = document.createElement('script'); s.text = old.text; s.setAttribute('data-legal-activated', '');
+        if (!old.dataset.legalCategory.trim().split(/\s+/).every((c) => state.categories[c] === true)) continue;
+        const s = document.createElement('script');
+        for (const a of old.attributes) if (!['type', 'src', 'data-legal-src', 'data-legal-type'].includes(a.name)) s.setAttribute(a.name, a.value);
+        if (old.dataset.legalType) s.type = old.dataset.legalType;
+        if (old.nonce) s.nonce = old.nonce;
+        s.setAttribute('data-legal-activated', '');
+        const src = old.dataset.legalSrc;
+        if (!src) { s.text = old.text; old.replaceWith(s); continue; }
+        if (!/^https?:$/.test(new URL(src, location.href).protocol)) continue;
+        s.async = old.hasAttribute('async');
+        const loaded = new Promise((r) => { s.onload = s.onerror = r; });
+        s.src = src;
         old.replaceWith(s);
+        if (!s.async) await loaded; // gli script partono nell'ordine della pagina
       }
     }
     function choose(categories) {
-      const state = { v: '0.1', id: Math.random().toString(16).slice(2, 10), at: new Date().toISOString(),
-        policy: '2026-12-01', categories: { necessary: true, preferences: false, analytics: false, marketing: false, ...categories } };
-      localStorage.setItem('legal-consent', JSON.stringify(state));
-      document.cookie = 'legal_consent=' + encodeURIComponent(JSON.stringify(state)) + '; Path=/; Max-Age=15552000; SameSite=Lax';
-      banner.hidden = true; apply(state);
+      const before = read();
+      const state = { v: '0.1', id: Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join(''),
+        at: new Date().toISOString(), policy: POLICY,
+        categories: { necessary: true, preferences: false, analytics: false, marketing: false, ...categories } };
+      const json = JSON.stringify(state);
+      localStorage.setItem('legal-consent', json);
+      const end = new Date();
+      end.setMonth(end.getMonth() + 6);
+      document.cookie = `legal_consent=${encodeURIComponent(json)}; Path=/; Expires=${end.toUTCString()}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+      banner.hidden = true;
       document.dispatchEvent(new CustomEvent('legal:consent', { detail: state }));
+      if (before && Object.keys(before.categories).some((c) => before.categories[c] && !state.categories[c])) location.reload();
+      else apply(state);
     }
     document.addEventListener('click', (e) => {
       const a = e.target.closest('[data-legal-action]')?.dataset.legalAction;
-      if (a === 'accept') choose({ preferences: true, analytics: true, marketing: true });
+      const boxes = [...banner.querySelectorAll('input[data-legal-category]')];
+      if (a === 'accept') choose(Object.fromEntries(boxes.map((i) => [i.dataset.legalCategory, true]))); // solo quelle proposte
       if (a === 'reject') choose({});
-      if (a === 'save') choose(Object.fromEntries([...banner.querySelectorAll('input[data-legal-category]')].map((i) => [i.dataset.legalCategory, i.checked])));
-      if (a === 'reopen') banner.hidden = false;
+      if (a === 'save') choose(Object.fromEntries(boxes.map((i) => [i.dataset.legalCategory, i.checked])));
+      if (a === 'reopen') {
+        const now = read();
+        for (const i of boxes) if (!i.disabled) i.checked = now?.categories[i.dataset.legalCategory] === true;
+        banner.hidden = false;
+        banner.querySelector('button').focus();
+      }
     });
-    const saved = read(); if (saved) apply(saved); else banner.hidden = false;
+    const saved = read();
+    if (saved) apply(saved); else banner.hidden = false;
   </script>
 </body>
 </html>

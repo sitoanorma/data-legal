@@ -4,10 +4,10 @@
   "title": "data-legal cookie-declaration",
   "description": "Contenuto di <script type=\"application/json\" data-legal=\"cookie-declaration\">. Specifica, sezione 12.",
   "type": "object",
-  "required": ["v", "updated", "services"],
+  "required": ["v", "services"],
   "properties": {
     "v": { "type": "string", "description": "Versione dello standard.", "examples": ["0.1"] },
-    "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Data dell'ultima modifica (AAAA-MM-GG)." },
+    "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Data dell'ultima modifica (AAAA-MM-GG). Consigliata. Una versione che non è una data non va qui." },
     "services": { "type": "array", "items": { "$ref": "#/$defs/service" } }
   },
   "$defs": {
@@ -30,6 +30,7 @@
             "required": ["name"],
             "properties": {
               "name": { "type": "string", "description": "* vale come qualunque sequenza di caratteri." },
+              "type": { "enum": ["cookie", "localStorage", "sessionStorage", "indexedDB"], "default": "cookie", "description": "Dove sta il dato. Equivale a una voce di storage." },
               "duration": { "type": "string" },
               "purpose": { "type": "string" }
             }

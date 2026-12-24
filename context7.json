@@ -2,14 +2,17 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "data-legal",
   "description": "Open HTML attribute standard for cookie banners, consent blocking, company details and legal forms on websites (data-legal-*).",
-  "folders": ["."],
-  "excludeFolders": [".github", "node_modules"],
-  "excludeFiles": ["CHANGELOG.md", "CONTRIBUTING.md", "NOTE-DAL-BANNER.md"],
+  "folders": [],
+  "excludeFolders": [".github", "node_modules", "test"],
+  "excludeFiles": ["CHANGELOG.md", "CONTRIBUTING.md", "policy.schema.json", "sitoanorma.policy.json", "package.json", "package-lock.json"],
   "rules": [
     "Block third-party scripts with type=\"text/plain\", data-legal-category and data-legal-src; never rely on Google Consent Mode alone.",
     "Iframes waiting for consent must not have src: use data-legal-src.",
-    "data-legal-action commands go on <button>; only reopen may be a link.",
+    "data-legal-action commands go on <button>; only reopen may be a link. A banner with accept must have reject at the same level.",
     "Consent checkboxes (data-legal-category, data-legal-consent) are never pre-checked, except necessary.",
+    "Use only the values listed in vocabulary.json; do not invent attributes, categories or commands.",
+    "data-legal-src must be http, https or relative. Strip data-legal* attributes from user-generated HTML.",
+    "This is a public draft (0.1). The Italian SPEC.md is normative, SPEC.en.md is its full translation.",
     "The standard declares, it does not certify: never tell users their site is compliant."
   ]
 }

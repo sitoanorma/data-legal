@@ -1,0 +1,23 @@
+{
+  "name": "data-legal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Specifica data-legal: strumenti di verifica e prove. Non è un pacchetto da installare.",
+  "license": "CC-BY-4.0",
+  "author": "Magazzini UFO",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate": "node tools/validate.mjs",
+    "banner": "node tools/prova-banner.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1"
+  }
+}

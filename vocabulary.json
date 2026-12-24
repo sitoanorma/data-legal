@@ -1,0 +1,30 @@
+{
+  "$comment": "Attributi e valori della specifica data-legal, per validatori ed editor. Un test controlla che coincida con SPEC.md e SPEC.en.md.",
+  "v": "0.1",
+  "updated": "2026-12-23",
+  "meta": "legal-standard",
+  "attributes": {
+    "data-legal": {
+      "section": 3,
+      "values": ["cookie-banner", "cookie-preferences", "cookie-policy", "privacy-policy", "accessibility-statement", "whistleblowing", "terms", "legal-notes", "company-info", "cookie-declaration"],
+      "privateValues": true
+    },
+    "data-legal-action": { "section": 4, "values": ["accept", "reject", "settings", "save", "close", "reopen"] },
+    "data-legal-category": { "section": 5, "values": ["necessary", "preferences", "analytics", "marketing"], "multiple": true },
+    "data-legal-src": { "section": 6 },
+    "data-legal-service": { "section": 6 },
+    "data-legal-type": { "section": 17 },
+    "data-legal-activated": { "section": 17, "writtenBy": "banner" },
+    "data-legal-placeholder": { "section": 17, "writtenBy": "banner" },
+    "data-legal-field": {
+      "section": 7,
+      "values": ["name", "legal-form", "vat", "tax-code", "address", "rea", "capital", "pec", "email", "phone"],
+      "privateValues": true
+    },
+    "data-legal-form": { "section": 8, "values": ["contact", "newsletter", "order", "booking", "quote", "signup", "other"], "privateValues": true },
+    "data-legal-consent": { "section": 8, "values": ["privacy", "newsletter", "marketing", "profiling", "third-parties"], "privateValues": true }
+  },
+  "state": { "localStorage": "legal-consent", "cookie": "legal_consent" },
+  "events": ["legal:ready", "legal:consent"],
+  "api": { "object": "legalConsent", "methods": ["get", "has", "set", "reset", "open"] }
+}
