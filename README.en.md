@@ -104,6 +104,6 @@ Attribution concerns those who republish these files. Writing the attributes in 
 ---
 
 <p align="center">
-  An open standard by <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>,
-  developed by <a href="https://magazziniufo.it/">Magazzini UFO</a>. A technical tool, not legal advice.
+  An open standard by <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>.
+  A technical tool, not legal advice.
 </p>

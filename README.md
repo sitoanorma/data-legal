@@ -124,7 +124,6 @@ nessuna citazione.
 ---
 
 <p align="center">
-  Uno standard aperto di <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>,
-  sviluppato da <a href="https://magazziniufo.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal">Magazzini UFO</a>.<br>
+  Uno standard aperto di <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>.<br>
   Strumento tecnico, non consulenza legale.
 </p>
