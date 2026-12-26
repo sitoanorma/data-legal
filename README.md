@@ -117,7 +117,7 @@ Proposte, dubbi e nuovi servizi per il registro: [issue](https://github.com/sito
 ## Licenza
 
 Specifica, esempi, schemi e registro: [CC BY 4.0](LICENSE). Puoi usarli, copiarli, modificarli e implementarli anche a
-fini commerciali, purché citi SitoANorma (Magazzini UFO) come fonte con un link a https://sitoanorma.it e indichi le modifiche.
+fini commerciali, purché citi SitoANorma come fonte con un link a https://sitoanorma.it e indichi le modifiche.
 La citazione riguarda chi ripubblica questi file. Per scrivere gli attributi in un sito, o un programma che li legge, non serve
 nessuna citazione.
 
@@ -125,6 +125,6 @@ nessuna citazione.
 
 <p align="center">
   Uno standard aperto di <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>,
-  progetto di <a href="https://magazziniufo.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal">Magazzini UFO</a>.<br>
+  sviluppato da <a href="https://magazziniufo.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal">Magazzini UFO</a>.<br>
   Strumento tecnico, non consulenza legale.
 </p>

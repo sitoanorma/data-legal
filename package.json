@@ -4,7 +4,7 @@
   "private": true,
   "description": "Specifica data-legal: strumenti di verifica e prove. Non è un pacchetto da installare.",
   "license": "CC-BY-4.0",
-  "author": "Magazzini UFO",
+  "author": "SitoANorma",
   "type": "module",
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",

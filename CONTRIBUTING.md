@@ -15,7 +15,7 @@ change in English and we will add the Italian.*
 4. Se una modifica rompe le implementazioni esistenti cambia versione: le regole sono nella
    [sezione 19](SPEC.md#19-versioni-ed-estensioni).
 
-Decide SitoANorma (Magazzini UFO), che mantiene il testo, e scrive il motivo nella issue. Una proposta sostenuta da
+Decide SitoANorma, che mantiene il testo, e scrive il motivo nella issue. Una proposta sostenuta da
 un'implementazione funzionante parte avvantaggiata.
 
 ## Nuovi servizi nel registro

@@ -98,12 +98,12 @@ Code, Codex, Cursor and other agents: `npx skills add sitoanorma/skills`.
 
 ## License
 
-Spec, examples, schemas and registry: [CC BY 4.0](LICENSE). You may use, copy, adapt and implement them, commercially too, as long as you credit SitoANorma (Magazzini UFO) with a link to https://sitoanorma.it and indicate changes.
+Spec, examples, schemas and registry: [CC BY 4.0](LICENSE). You may use, copy, adapt and implement them, commercially too, as long as you credit SitoANorma with a link to https://sitoanorma.it and indicate changes.
 Attribution concerns those who republish these files. Writing the attributes in a site, or a program that reads them, needs none.
 
 ---
 
 <p align="center">
   An open standard by <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=data-legal"><strong>SitoANorma</strong></a>,
-  a <a href="https://magazziniufo.it/">Magazzini UFO</a> project. A technical tool, not legal advice.
+  developed by <a href="https://magazziniufo.it/">Magazzini UFO</a>. A technical tool, not legal advice.
 </p>
